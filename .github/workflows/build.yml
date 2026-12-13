@@ -1,0 +1,45 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Dosyaları klasörlere yerleştir
+        run: |
+          mkdir -p src/main/java/com/kral/vapestyle src/main/resources
+          for f in VapeStyleClient.java VapeMenuScreen.java; do
+            if [ -f "$f" ]; then mv "$f" src/main/java/com/kral/vapestyle/; fi
+          done
+          if [ -f fabric.mod.json ]; then mv fabric.mod.json src/main/resources/; fi
+          find . -path ./.git -prune -o -type f -print
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - name: JAR yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: vapestyle-client
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+          
