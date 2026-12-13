@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "vapestyle",
+  "version": "${version}",
+  "name": "VapeStyle Client",
+  "description": "Vape-inspired client GUI with a Right Shift toggle.",
+  "authors": ["Kral"],
+  "environment": "client",
+  "entrypoints": { "client": ["com.kral.vapestyle.VapeStyleClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
